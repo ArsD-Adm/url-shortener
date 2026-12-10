@@ -82,10 +82,13 @@ url-shortener/
 ├── requirements.txt
 ├── PROJECT_SPEC.md
 ├── README.md
+├── urls.db
 └── .gitignore
 ```
 
-The virtual environment (`.venv`) and generated database files are kept locally and are not included in version control.
+The `.venv` directory is used for the local Python virtual environment and is excluded from version control.
+
+The repository includes an initialized SQLite database (`urls.db`) so that the database file is available when the project is cloned. If the database file is missing, the application can recreate it when initialized.
 
 ## Database Structure
 
@@ -141,7 +144,7 @@ Make sure you have the following installed:
 1. Clone the repository:
 
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/ArsD-Adm/url-shortener.git
    ```
 
 2. Navigate to the project directory:
