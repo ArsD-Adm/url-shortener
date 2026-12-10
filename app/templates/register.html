@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <h1>Create Account</h1>
+        <p>Register to manage your shortened URLs.</p>
+
+        {% if error %}
+            <p class="error-message">{{ error }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('main.register') }}" method="POST">
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Choose a username"
+                minlength="3"
+                maxlength="30"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Choose a password"
+                minlength="8"
+                required
+            >
+
+            <button type="submit">Register</button>
+
+        </form>
+
+        <p>
+            Already have an account?
+            <a href="{{ url_for('main.login') }}">Login</a>
+        </p>
+
+        <a class="back-link" href="/">Back to Home</a>
+
+    </div>
+</body>
+</html>

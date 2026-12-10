@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container dashboard-container">
+
+        <h1>My Dashboard</h1>
+        <p>Manage and monitor your shortened URLs.</p>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h2>{{ total_links }}</h2>
+                <p>Total Links</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>{{ total_clicks }}</h2>
+                <p>Total Clicks</p>
+            </div>
+        </div>
+
+        <h2 class="table-title">Your Links</h2>
+
+        {% if urls %}
+            <input
+                type="text"
+                id="search-input"
+                placeholder="Search your links..."
+            >
+
+            <p id="no-results" style="display: none;">
+                No matching links found.
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Short Link</th>
+                            <th>Original URL</th>
+                            <th>Clicks</th>
+                            <th>Expiration Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="links-table-body">
+                        {% for url in urls %}
+                            <tr>
+                                <td>
+                                    <a href="{{ host_url }}{{ url[0] }}" target="_blank" rel="noopener noreferrer">
+                                        {{ url[0] }}
+                                    </a>
+                                </td>
+
+                                <td class="original-url">
+                                    <a href="{{ url[1] }}" target="_blank" rel="noopener noreferrer">
+                                        {{ url[1] }}
+                                    </a>
+                                </td>
+
+                                <td>{{ url[2] }}</td>
+
+                                <td>
+                                    {% if url[3] %}
+                                        {{ url[3] }}
+                                    {% else %}
+                                        Never
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <form
+                                        action="{{ url_for('main.delete_link', short_code=url[0]) }}"
+                                        method="POST"
+                                        class="delete-form"
+                                        onsubmit="return confirm('Are you sure you want to delete this link?');"
+                                    >
+                                        <button type="submit" class="delete-button">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        {% else %}
+            <p>You haven't created any links yet.</p>
+        {% endif %}
+
+        <a class="back-link" href="/">Back to Home</a>
+
+    </div>
+
+    <script>
+        const searchInput = document.getElementById("search-input");
+        const tableBody = document.getElementById("links-table-body");
+        const noResults = document.getElementById("no-results");
+
+        if (searchInput) {
+            searchInput.addEventListener("input", function() {
+                const searchText = searchInput.value.toLowerCase();
+                const rows = tableBody.querySelectorAll("tr");
+
+                let visibleCount = 0;
+
+                rows.forEach(function(row) {
+                    const rowText = row.textContent.toLowerCase();
+
+                    if (rowText.includes(searchText)) {
+                        row.style.display = "";
+                        visibleCount++;
+                    } else {
+                        row.style.display = "none";
+                    }
+                });
+
+                if (visibleCount === 0) {
+                    noResults.style.display = "block";
+                } else {
+                    noResults.style.display = "none";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

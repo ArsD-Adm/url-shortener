@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>URL Shortener</h1>
+        <p>Shorten your long URLs easily.</p>
+
+        <form id="shorten-form" action="/shorten" method="POST">
+
+            <input
+                type="url"
+                name="long_url"
+                placeholder="Enter your long URL..."
+                required
+            >
+
+            <input
+                type="text"
+                name="custom_code"
+                placeholder="Custom alias (optional)"
+            >
+
+            <label for="expiration-date">Expiration Date (optional)</label>
+
+            <input
+                type="date"
+                id="expiration-date"
+                name="expiration_date"
+            >
+
+            <button type="submit">Shorten URL</button>
+        </form>
+
+        <div id="result"></div>
+
+        <a class="back-link" href="/dashboard">View Dashboard</a>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
